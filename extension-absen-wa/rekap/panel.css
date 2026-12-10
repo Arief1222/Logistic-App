@@ -1,0 +1,67 @@
+/* Panel Rekap — netral, satu aksen, mengikuti tema terang/gelap WhatsApp */
+#warekap-panel, #warekap-btn {
+  --wr-bg: #ffffff; --wr-fg: #111b21; --wr-muted: #667781; --wr-line: #e4e8ea;
+  --wr-field: #f5f6f6; --wr-accent: #111b21; --wr-accent-fg: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.dark #warekap-panel, body.dark #warekap-btn {
+  --wr-bg: #202c33; --wr-fg: #e9edef; --wr-muted: #8696a0; --wr-line: #313d45;
+  --wr-field: #2a3942; --wr-accent: #e9edef; --wr-accent-fg: #111b21;
+}
+
+#warekap-btn {
+  position: fixed; right: 16px; bottom: 88px; z-index: 99999;
+  background: var(--wr-accent); color: var(--wr-accent-fg); border: 0; border-radius: 999px;
+  padding: 9px 18px; font-size: 13px; font-weight: 600; letter-spacing: .1px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25); transition: transform .12s ease;
+}
+#warekap-btn:hover { transform: translateY(-1px); }
+
+#warekap-panel {
+  display: none; position: fixed; right: 16px; bottom: 136px; z-index: 99999;
+  width: 340px; max-height: calc(100vh - 160px); overflow-y: auto; box-sizing: border-box;
+  background: var(--wr-bg); color: var(--wr-fg); padding: 16px; border-radius: 14px;
+  border: 1px solid var(--wr-line); box-shadow: 0 10px 32px rgba(0,0,0,.28);
+  font-size: 13px; line-height: 1.4;
+}
+#warekap-panel.open { display: block; }
+#warekap-panel * { box-sizing: border-box; }
+
+#warekap-panel .wr-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#warekap-panel .wr-title { font-size: 15px; font-weight: 600; }
+#warekap-panel .wr-x { background: none; border: 0; color: var(--wr-muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; }
+#warekap-panel .wr-x:hover { color: var(--wr-fg); }
+
+#warekap-panel .wr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#warekap-panel .wr-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#warekap-panel .wr-field > span { font-size: 11px; color: var(--wr-muted); }
+#warekap-panel input[type="date"], #warekap-panel input[type="text"] {
+  width: 100%; height: 34px; padding: 0 10px; font: inherit; color: var(--wr-fg);
+  background: var(--wr-field); border: 1px solid transparent; border-radius: 8px; outline: none;
+}
+body.dark #warekap-panel input[type="date"] { color-scheme: dark; }
+#warekap-panel input:focus, #warekap-panel textarea:focus { border-color: var(--wr-muted); }
+
+#warekap-panel .wr-meta { margin: 10px 0 6px; font-size: 12px; color: var(--wr-muted); }
+#warekap-panel textarea {
+  width: 100%; height: 230px; resize: vertical; padding: 10px 12px; font: 13px/1.5 ui-monospace, "SF Mono", Consolas, monospace;
+  color: var(--wr-fg); background: var(--wr-field); border: 1px solid transparent; border-radius: 10px; outline: none;
+}
+#warekap-panel .wr-status { min-height: 16px; margin: 6px 0 2px; font-size: 12px; color: var(--wr-muted); }
+
+#warekap-panel .wr-actions { display: flex; gap: 8px; margin-top: 8px; }
+#warekap-panel .wr-actions button {
+  flex: 1; height: 36px; font: inherit; font-weight: 600; border-radius: 8px; cursor: pointer;
+}
+#warekap-panel .wr-primary { background: var(--wr-accent); color: var(--wr-accent-fg); border: 1px solid var(--wr-accent); }
+#warekap-panel .wr-secondary { background: transparent; color: var(--wr-fg); border: 1px solid var(--wr-line); }
+#warekap-panel .wr-secondary:hover { background: var(--wr-field); }
+#warekap-panel .wr-primary:hover { opacity: .9; }
+
+#warekap-panel .wr-more { margin-top: 12px; border-top: 1px solid var(--wr-line); padding-top: 10px; }
+#warekap-panel .wr-more summary { cursor: pointer; color: var(--wr-muted); font-size: 12px; user-select: none; }
+#warekap-panel .wr-check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; cursor: pointer; }
+#warekap-panel .wr-links { display: flex; gap: 14px; margin-top: 12px; }
+#warekap-panel .wr-links button { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--wr-muted); text-decoration: underline; cursor: pointer; }
+#warekap-panel .wr-links button:hover { color: var(--wr-fg); }
+#warekap-panel .wr-inline { margin: 10px 0 0; }

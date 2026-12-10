@@ -1,0 +1,83 @@
+/* V59 — progres job X/N, pratinjau ZIP PKHL, lampiran, template ekspor. Memakai variabel tema ds-v46 (terang/gelap). */
+.v59-prog{margin:10px 0;display:grid;gap:6px}
+.v59-prog-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.v59-prog-bar>span{display:block;height:100%;background:var(--primary);border-radius:999px;transition:width .3s ease}
+.v59-prog.done .v59-prog-bar>span{background:var(--success-solid,var(--success))}
+.v59-prog.failed .v59-prog-bar>span{background:var(--danger-solid,var(--danger))}
+.v59-prog-text{font-size:13px;color:var(--ink)}
+.v59-prog-msg{font-size:13px;color:var(--muted)}
+.v59-prog.failed .v59-prog-msg{color:var(--danger)}
+.v59-errs{margin:8px 0;font-size:13px}
+.v59-errs ul{margin:6px 0 0 18px;max-height:180px;overflow:auto}
+.v59-zip-table td{vertical-align:top}
+.v59-zip-table select{max-width:220px}
+.v59-zip-table tr.v59-need td{background:var(--warning-soft)}
+.v59-att-row td{padding-top:0!important;border-top:0!important}
+.v59-att{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.v59-att-item{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:2px 4px 2px 8px;font-size:12.5px}
+.v59-img{max-height:70vh;overflow:auto;text-align:center}
+.v59-img img{max-width:100%;height:auto;border-radius:var(--r-sm,8px)}
+.v59-jobbar{position:fixed;right:16px;bottom:16px;z-index:60;display:grid;gap:8px;max-width:min(380px,calc(100vw - 32px))}
+.v59-jobbar-item{background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-md);padding:10px 12px;font-size:13px}
+.v59-retention{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.v59-tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.v59-tpl-cols{display:grid;gap:6px}
+.v59-tpl-col{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:6px;background:var(--surface,#fff)}
+.v59-tpl-col[draggable=true]{cursor:grab}
+.v59-tpl-col.drag{opacity:.5}
+.v59-xl{border-collapse:collapse;font-size:11.5px;font-family:Arial,var(--font)}
+.v59-xl td,.v59-xl th{border:1px solid #bfbfbf;padding:2px 4px;white-space:nowrap;text-align:center;overflow:hidden}
+.v59-xl th{background:#176b52;color:#fff;font-weight:600}
+.v59-xl td.l{text-align:left}
+.v59-xl .we{background:#2f8f6f;color:#fff}
+.v59-xl .title td{border:0;text-align:left;font-weight:700;font-size:13px}
+@media (max-width:720px){.v59-zip-table th:nth-child(6),.v59-zip-table td:nth-child(6){display:none}}
+/* V59 — Template Ekspor */
+.ui-dialog-card.v59-wide{width:min(1280px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);overflow:auto}
+.v59-tpl-table td{vertical-align:top}
+.v59-tpl-split{display:grid;grid-template-columns:minmax(360px,520px) 1fr;gap:14px;align-items:start;margin-top:8px}
+.v59-tpl-form{display:grid;gap:10px;max-height:68vh;overflow:auto;padding-right:6px}
+.v59-tpl-form fieldset{border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px 10px;display:grid;gap:6px;margin:0}
+.v59-tpl-form legend{font-weight:600;font-size:13px;padding:0 4px}
+.v59-tpl-form .field{display:grid;gap:2px;font-size:12.5px}
+.v59-tpl-form input:not([type=checkbox]):not([type=color]),.v59-tpl-form select{min-height:30px}
+.v59-sheets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v59-sheets .chip.on,.v59-ptabs .chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.v59-tpl-prev{position:sticky;top:0;display:grid;gap:8px;min-width:0}
+.v59-pbox{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px;background:var(--surface,#fff)}
+.v59-xl-wrap{overflow:auto}
+.v59-xl th.rn{background:var(--line);color:var(--muted);font-weight:400}
+.v59-xl td{color:#111;overflow:visible}
+.v59-xl{background:#fff}
+.v59-fx{color:var(--primary);font-weight:700;cursor:help}
+.v59-sample{background:var(--warning-soft);border-radius:6px;padding:4px 8px}
+.v59-errlist{margin:4px 0 0 18px;max-height:180px;overflow:auto}
+.v59-ranges{display:grid;gap:6px}
+@media (max-width:960px){.v59-tpl-split{grid-template-columns:1fr}.v59-tpl-prev{position:static}}
+
+/* utilitas tata letak dialog V59 (dashboard tidak punya kelas .row/.chip) */
+.v59-ui .row{display:flex;align-items:center}
+.v59-ui .gap{gap:8px}
+.v59-ui .wrapr{flex-wrap:wrap}
+.v59-ui .between{justify-content:space-between}
+.v59-ui .small{font-size:12.5px}
+.v59-ui .muted{color:var(--muted)}
+.v59-ui label.row{display:inline-flex;gap:6px;margin:0;font-weight:500;width:auto}
+.v59-ui input[type=checkbox]{width:auto;margin:0}
+.v59-ui input[type=color]{width:42px;height:30px;padding:2px;margin:0}
+.v59-ui .field{display:grid;gap:2px;margin:0}
+.v59-ui .field>span{font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.v59-ui .row input,.v59-ui .row select,.v59-ui .field input,.v59-ui .field select{width:auto;margin:0;min-height:32px}
+.v59-ui .field input:not([type=checkbox]):not([type=color]){min-width:120px}
+.v59-ui button.sm{padding:4px 10px;font-size:12.5px;min-height:30px}
+.v59-ui .chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface,#fff);color:var(--ink);font-size:12.5px;cursor:pointer;min-height:28px}
+.v59-ui .chip .muted{opacity:.8}
+.v59-ui .table-wrap{overflow:auto;max-height:52vh}
+.v59-ui table{border-collapse:collapse;width:100%}
+.v59-ui table.v59-xl{width:auto}
+.v59-ui th,.v59-ui td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+.v59-ui .v59-xl td,.v59-ui .v59-xl th{padding:2px 4px;border:1px solid #bfbfbf;font-size:11.5px;text-align:center}
+.v59-ui .v59-xl td.l{text-align:left}
+.v59-ui h3{margin:0 0 6px}
+.v59-ui fieldset .row{margin:2px 0}
+.v59-ui .chip.on .muted{color:#fff;opacity:.85}

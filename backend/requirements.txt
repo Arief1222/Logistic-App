@@ -1,0 +1,27 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20
+python-dotenv==1.1.0
+google-api-python-client==2.169.0
+google-auth==2.40.1
+
+# Attendance OCR + AI Vision uses OpenAI API configured in backend .env (urllib is built-in).
+openpyxl==3.1.5
+
+# Ekstraksi dokumen: PDF teks/scanned PDF dan Microsoft Word DOCX
+pypdf==5.4.0
+PyMuPDF==1.25.5
+python-docx==1.1.2
+
+# OCR lokal/offline: PaddleOCR PP-OCRv5 (menggantikan Tesseract sejak 2.0.2). paddlepaddle 3.2.2 punya wheel
+# Linux x86_64 & aarch64 (Oracle Cloud Ampere A1), Windows, dan macOS.
+paddlepaddle==3.2.2
+paddleocr==3.8.0
+Pillow==11.2.1
+
+# V61: database PostgreSQL
+psycopg[binary]==3.2.13
+psycopg-pool==3.2.8
+
+# V54: membungkus kunci enkripsi modul SCM (MODULE_KEY_SECRET)
+cryptography==44.0.1

@@ -1,0 +1,65 @@
+# Monitoring Center 2.0 — PostgreSQL + API (FastAPI) + Web (React disajikan Caddy, HTTPS otomatis).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: monitoring-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shelter
+      POSTGRES_USER: shelter
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env at project root}
+      TZ: Asia/Jakarta
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    mem_limit: ${DB_MEM:-1g}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shelter -d shelter"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: monitoring-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://shelter:${POSTGRES_PASSWORD}@db:5432/shelter
+      DATA_DIR: /app/data
+      TRUST_PROXY: "true"
+      PUBLIC_BASE_URL: https://${DOMAIN}
+      DOCUMENT_OCR_PROVIDER: local
+      MAX_FILE_MB: ${MAX_FILE_MB:-20}
+    volumes:
+      - app_data:/app/data
+    expose:
+      - "8000"
+    mem_limit: ${API_MEM:-3g}
+    cpus: ${API_CPUS:-2.0}
+
+  web:
+    build: ./frontend
+    container_name: monitoring-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env at project root}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 256m
+
+volumes:
+  pg_data:
+  app_data:
+  caddy_data:
+  caddy_config:

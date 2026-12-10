@@ -1,0 +1,239 @@
+/* =====================================================================
+   Monitoring Center — gaya tambahan aplikasi React.
+   Token warna, tipografi, dan komponen dasar ada di design-system.css;
+   berkas ini hanya menambah kelas yang dipakai komponen React baru.
+   ===================================================================== */
+
+/* ---------- Navigasi (NavLink = <a>) ---------- */
+.nav .nav-link{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:40px;padding:9px 10px;
+  border-radius:var(--r);color:var(--sidebar-ink);font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none}
+.nav .nav-link svg.i{opacity:.82}
+.nav .nav-link>span:not(.nav-badge){overflow:hidden;text-overflow:ellipsis}
+.nav .nav-link:hover{background:var(--sidebar-hover);color:#fff;text-decoration:none}
+.nav .nav-link.active{background:var(--sidebar-active);color:#fff;font-weight:600}
+.nav .nav-link.active svg.i{opacity:1;color:#8FB4E8}
+.nav .nav-link.active::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#5B8FD9}
+.nav .nav-link:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(141,185,234,.6)}
+/* design-system.css menyembunyikan grup tanpa <button>; navigasi React memakai <a class="nav-link"> */
+.sidebar .nav-group:has(.nav-link){display:block}
+body.nav-collapsed .nav .nav-link{justify-content:center;padding:10px 0}
+body.nav-collapsed .nav .nav-link>span:not(.nav-badge){display:none}
+body.nav-collapsed .nav .nav-link svg.i{width:20px;height:20px}
+.sidebar-foot-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.nav-collapsed .sidebar-foot-text{display:none}
+
+/* Ponsel: laci navigasi */
+@media (max-width:900px){
+  .menu-toggle{display:inline-flex}
+  .sidebar{transform:translateX(-100%);width:260px}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .nav-backdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(15,33,57,.45)}
+  .shell{margin-left:0}
+}
+
+/* ---------- Layar awal & layout halaman ---------- */
+.boot-screen{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--muted);font-size:13.5px}
+.page-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.page-intro .actions,.toolbar-row .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.page-intro .actions button,.toolbar-row .actions button{min-height:38px;font-size:13px}
+.toolbar-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.toolbar-row .filters{margin:0;flex:1 1 520px}
+.page-loading{display:grid;gap:16px}
+.mt-24{margin-top:24px}.mb-16{margin-bottom:16px}.mb-8{margin-bottom:8px}
+.box-head .actions{align-items:center}
+.box-head .actions input[type=search]{min-width:220px}
+.btn-sm{min-height:30px!important;padding:5px 10px!important;font-size:12.5px!important}
+.btn-link{display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;font-size:12.5px;font-weight:600;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);color:var(--ink-2)}
+.btn-link:hover{text-decoration:none;background:var(--surface-2)}
+.danger-text{color:var(--danger)!important}
+.mono,.sens{font-family:var(--mono);font-size:12px}
+.small{font-size:11.5px}
+.nowrap{white-space:nowrap}
+.clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cell-sub{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+tbody tr.clickable{cursor:pointer}
+.tablewrap.compact{max-height:46vh}
+.tablewrap.compact table{min-width:720px}
+.tablewrap.compact td,.tablewrap.compact th{padding:8px 10px;font-size:12.5px}
+.badge-stack{display:flex;flex-wrap:wrap;gap:4px}
+.check-line{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;color:var(--ink-2);cursor:pointer}
+.code-block{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);font:12px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;max-height:320px;overflow:auto}
+.code-block.codes{font-size:14px;letter-spacing:.04em}
+.copy-line{display:flex;gap:8px}.copy-line input{flex:1}
+.privacy-note{margin-top:12px;font-size:12px}
+.warn-text{color:var(--warning)}
+.status.warn-text{border-color:var(--warning-line);background:var(--warning-soft)}
+.login-error{margin-top:16px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--danger-line);background:var(--danger-soft);color:var(--danger);font-size:13px;line-height:1.5}
+.login-card form button.secondary{margin-top:8px}
+
+/* ---------- Header ---------- */
+.notif{position:relative}
+.notif-btn{position:relative}
+.notif-dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--danger-solid);color:#fff;font-size:10.5px;font-weight:700;line-height:18px;text-align:center}
+.notif-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:70;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
+.notif-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.notif-list{list-style:none;margin:0;padding:6px}
+.notif-list li button{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.notif-list li button:hover{background:var(--surface-2)}
+.notif-list li.unread button{background:var(--primary-soft)}
+.notif-list li b{color:var(--ink)}
+.notif-list li small{color:var(--muted);font-size:11.5px}
+.notif-empty{padding:16px;text-align:center}
+.search-btn-label{flex:1;text-align:left}
+
+/* ---------- Dialog & laci ---------- */
+.ui-dialog-card.wide{width:min(960px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.modal-head h3{margin:4px 0 0}
+.modal-body .field{margin-bottom:12px}
+.modal-body .field input,.modal-body .field select,.modal-body .field textarea{width:100%}
+.modal-body p{white-space:normal}
+.import-summary{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.form-section{grid-column:1/-1}
+.drawer-body .profile-grid.form-2col{margin-bottom:8px}
+.detail-badges{display:flex;gap:6px;margin-bottom:14px}
+.detail-list{display:grid;gap:0;margin:14px 0}
+.detail-list>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.detail-list dt{color:var(--muted)}
+.detail-list dd{margin:0;color:var(--ink);word-break:break-word}
+.detail-subhead{margin:20px 0 6px;font-size:13.5px}
+.history-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.history-list>li{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);font-size:12.5px}
+.history-list ul{margin:6px 0 0;padding-left:18px;color:var(--ink-2)}
+.history-head{color:var(--ink-2)}
+.doc-list{list-style:none;margin:0;padding:0;display:grid}
+.doc-list>li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.doc-list>li:last-child{border-bottom:0}
+.doc-list>li.deleted{opacity:.6}
+.doc-add{margin-top:16px;padding-top:4px;border-top:1px solid var(--line)}
+.doc-add .seg{margin:4px 0 12px}
+
+/* ---------- Ringkasan ---------- */
+.overview .ov-filters{margin:0}
+.stat-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.stat-list div{padding:10px 12px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--surface-2)}
+.stat-list dt{font-size:12px;color:var(--muted)}
+.stat-list dd{margin:2px 0 0;font-size:18px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+button.hbar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) 44px;align-items:center;gap:12px;font-size:12.5px;cursor:pointer;padding:2px 0;border-radius:6px}
+button.hbar:hover .hbar-name{color:var(--primary)}
+
+/* ---------- Persetujuan ---------- */
+.approval-list{display:grid;gap:12px}
+.approval-card{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-xs)}
+.approval-main{min-width:0}
+.approval-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.approval-title h4{flex-basis:100%;margin:6px 0 2px;font-size:14.5px}
+.approval-card p{font-size:13px;color:var(--ink-2)}
+.approval-meta{margin-top:6px!important;font-size:12px!important;color:var(--muted)!important}
+.approval-diff{margin:6px 0 0;padding-left:18px;font-size:12.5px}
+.toggle-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px}
+
+/* ---------- Pengguna ---------- */
+.chip-picker{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:28px!important;padding:3px 10px!important;border-radius:999px!important;background:var(--surface)!important;color:var(--ink-2)!important;border:1px solid var(--line-strong)!important;font-size:12px!important;font-weight:500!important;box-shadow:none!important}
+.chip.on{background:var(--primary-soft)!important;color:var(--primary-ink)!important;border-color:var(--primary)!important}
+.perm-matrix select{min-height:32px;padding:4px 30px 4px 8px;font-size:12.5px}
+.perm-matrix{min-width:780px}
+
+/* ---------- Job / progres ---------- */
+.job-progress{display:grid;gap:6px;margin:12px 0}
+.job-progress-head{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.job-bar{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.job-bar span{display:block;height:100%;background:var(--primary);transition:width .3s}
+
+/* ---------- Modul proyek (Gateway/SCM) ---------- */
+.module-host-wrap{margin:0 -4px}
+.module-host{min-height:60vh}
+
+@media (max-width:720px){
+  .detail-list>div{grid-template-columns:1fr;gap:2px}
+  .stat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .approval-card{flex-direction:column}
+}
+
+/* ---------- Proses latar belakang (panel "Proses" + jendela detail) ---------- */
+/* Saat panel Proses tampil, notifikasi pindah ke kanan atas agar tidak menutupi panel */
+body.has-proc-tray .ui-toasts{bottom:auto;top:84px}
+.ui-dialog.minimized{display:none!important}
+.bg-note{margin:12px 0 0;padding:10px 12px;border:1px solid var(--primary-line);border-radius:var(--r);background:var(--primary-soft);color:var(--primary-ink);font-size:12.5px;line-height:1.5}
+.proc-tray{position:fixed;right:20px;bottom:20px;z-index:9500;width:min(400px,calc(100vw - 40px));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden}
+.proc-tray-head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface)}
+.proc-tray-head:hover{background:var(--surface-2)}
+.proc-tray-head:focus-visible{box-shadow:inset 0 0 0 2px var(--ring)}
+.proc-tray-title{flex:1}
+.proc-tray-body{border-top:1px solid var(--line);max-height:min(56vh,460px);overflow:auto;padding:6px 10px 10px}
+.proc-tray-body>.job-progress{margin:8px 4px 4px}
+.proc-tray-foot{display:flex;justify-content:flex-end;padding:6px 4px 0}
+.proc-spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--primary-line);border-top-color:var(--primary);animation:proc-spin .8s linear infinite;flex:none}
+@keyframes proc-spin{to{transform:rotate(360deg)}}
+.proc-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.proc-item{display:flex;align-items:center;gap:6px;border-radius:var(--r);padding:2px}
+.proc-item.unseen{background:var(--primary-soft)}
+.proc-main{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;padding:8px 6px;border-radius:var(--r);cursor:pointer}
+.proc-main:hover{background:var(--surface-2)}
+.proc-text{display:grid;gap:3px;min-width:0;flex:1}
+.proc-text b{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proc-text small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proc-dot{width:8px;height:8px;margin-top:5px;border-radius:50%;flex:none;background:var(--primary)}
+.proc-dot.done{background:var(--success-solid)}.proc-dot.failed{background:var(--danger-solid)}.proc-dot.cancelled{background:var(--faint)}
+.proc-dot.running,.proc-dot.uploading,.proc-dot.queued,.proc-dot.starting{animation:proc-pulse 1.2s ease-in-out infinite}
+@keyframes proc-pulse{50%{opacity:.35}}
+.proc-actions{display:flex;gap:4px;flex:none}
+.proc-actions .btn-sm{min-height:28px!important;padding:4px 8px!important}
+.job-bar.mini{height:4px;margin-top:2px}
+.proc-window{position:fixed;right:20px;bottom:84px;z-index:9400;width:min(820px,calc(100vw - 40px));max-height:calc(100vh - 170px);display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-lg)}
+.proc-window-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.proc-window-head h3{margin:0;font-size:15px}
+.proc-window-head p{font-size:12px;margin-top:2px}
+.proc-window-body{padding:14px 18px 18px;overflow:auto}
+.proc-window-body .tablewrap.compact{max-height:38vh}
+.v59-errs{margin-top:10px;font-size:12.5px}
+.v59-errs ul{margin:6px 0 0;padding-left:18px;max-height:160px;overflow:auto}
+@media (max-width:720px){.proc-window{right:10px;left:10px;width:auto}.proc-tray{right:10px}}
+
+/* =====================================================================
+   2.0.1 — perbaikan tampilan atas & layar sempit
+   ===================================================================== */
+/* Menu ringkas (901–1024px): label menu <a> ikut disembunyikan, seperti tombol versi lama */
+@media (min-width:901px) and (max-width:1024px){
+  body:not(.nav-pinned) .nav .nav-link{justify-content:center;padding:10px 0}
+  body:not(.nav-pinned) .nav .nav-link>span:not(.nav-badge){display:none}
+  body:not(.nav-pinned) .nav .nav-link svg.i{width:20px;height:20px}
+  body:not(.nav-pinned) .nav .nav-link .nav-badge{position:absolute;top:3px;right:6px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px}
+  body:not(.nav-pinned) .sidebar-foot-text{display:none}
+}
+/* Bar atas: judul panjang tidak mendorong tombol keluar layar */
+.top{min-width:0}
+.top>div:first-child,.top .top-title,.top .top-title>div{min-width:0}
+.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-actions{flex:none}
+.user-chip b{white-space:nowrap}
+@media (max-width:1180px){.user-chip .role{display:none}}
+/* Profil & Akun: kartu identitas selebar halaman, nama tidak terlipat per kata */
+.account-card{max-width:none;grid-template-columns:auto minmax(160px,max-content) minmax(0,1fr)}
+.account-card .account-meta{margin-top:0;max-width:none}
+.account-card b,.account-card h2,.account-card strong{white-space:nowrap}
+@media (max-width:720px){
+  .account-card{grid-template-columns:auto minmax(0,1fr)}
+  .account-card .account-meta{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .account-card b,.account-card h2,.account-card strong{white-space:normal}
+}
+/* Filter & tab bersegmen di layar sempit: geser, bukan terpotong */
+@media (max-width:720px){
+  .filters .seg,.toolbar-row .seg{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .filters .seg::-webkit-scrollbar{display:none}
+  .filters .seg button{flex:none}
+  .toolbar-row .filters{flex-basis:100%;min-width:0}
+  .filters>select,.filters>input{width:100%;min-width:0}
+}
+/* Panel Proses di ponsel: tertutup = tombol kecil di pojok, tidak menutupi isi halaman */
+@media (max-width:720px){
+  .proc-tray:not(.open){width:auto;max-width:calc(100vw - 20px);border-radius:999px}
+  .proc-tray:not(.open) .proc-tray-head{padding:9px 14px}
+}
+/* Panel Proses tanpa proses berjalan & tanpa hasil baru: cukup tombol kecil, tidak menutupi bar bawah modul */
+.proc-tray.idle{width:auto;border-radius:999px}
+.proc-tray.idle .proc-tray-head{padding:8px 14px;color:var(--muted);font-weight:500}
+/* Area modul proyek: tidak ada blok putih di bawah isi modul yang pendek */
+.module-host{background:transparent}
